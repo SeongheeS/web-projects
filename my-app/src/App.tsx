@@ -24,12 +24,32 @@ export default function App() {
         const controller = new AbortController();
 
         // Step 25B: async LoadProducts 함수 작성
+        async function loadProducts() {
+            setIsLoading(true);
+            setError(null);
+
+            try {
+                const data = await fetchProducts(controller.signal);
+
+                if (!controller.signal.aborted) {
+                    setProducts(data);
+                }
+            } catch {
+                if (!controller.signal.aborted) {
+                    setError('Failed to load products.');
+                }
+            } finally {
+                if (!controller.signal.aborted) {
+                    setIsLoading(false);
+                }
+            }
+        }
 
         loadProducts();
 
         return () => controller.abort();
     }, [retryKey]);
-    
+
     const navigate = useNavigate();
 
     // 검색어를 저장하고 상품 목록 페이지로 이동
