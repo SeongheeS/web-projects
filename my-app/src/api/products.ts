@@ -11,7 +11,16 @@ export async function fetchProducts(
         throw new Error('Failed to fetch products');
     }
     const data: ProductsResponse = await response.json();
-    // 다음 step의 return을 아래에 작성
+    
+    // API 상품 데이터를 기존 Product 타입으로 변환
+    return data.products.map((item) => ({
+        id: item.id,
+        title: item.title,
+        price: item.price,
+        imageUrl: item.thumgnail,
+        description: item.description,
+        inStock: item.stock > 0,
+    }));
 }
 
 type ApiProduct = {
