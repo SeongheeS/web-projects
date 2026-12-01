@@ -101,8 +101,9 @@ export default function App() {
             />
 
             <Routes>
-                <Route path="/"element={
+                <Route path="/" element={
                     <ProductList
+                        products={products}
                         searchTerm={searhTerm}
                         onAddToCart={handleAddToCart}
                     />
@@ -110,6 +111,7 @@ export default function App() {
 
                 <Route path="/products/:productId" element={
                     <ProductDetail
+                        products={products}
                         onAddToCart={handleAddToCart}
                     />
                 } />
@@ -118,5 +120,4 @@ export default function App() {
             </Routes>
         </>
     );
-
 }
