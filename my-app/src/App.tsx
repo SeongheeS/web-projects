@@ -100,24 +100,43 @@ export default function App() {
                 cartTotal={cartTotal}
             />
 
-            <Routes>
-                <Route path="/" element={
-                    <ProductList
-                        products={products}
-                        searchTerm={searchTerm}
-                        onAddToCart={handleAddToCart}
-                    />
-                } />
+            {/* API 요청 상태에 따라 로딩, 오류 또는 상품 페이지 표시 */}
+            {isLoading ? (
+                <main className="page" role="status">
+                    Loading products...
+                </main>
+            ) : error  ? (
+                <main className="page" role="alert">
+                    <p>{error}</p>
+                    <button
+                        type="button"
+                        className="retry-button"
+                        onClick={() => setRetryKey((prev) => prev + 1)}
+                    >
+                        Try Again
 
-                <Route path="/products/:productId" element={
-                    <ProductDetail
-                        products={products}
-                        onAddToCart={handleAddToCart}
-                    />
-                } />
+                    </button>
+                </main>
+            ) : (
+                <Routes>
+                    <Route path="/" element={
+                        <ProductList
+                            products={products}
+                            searchTerm={searchTerm}
+                            onAddToCart={handleAddToCart}
+                        />
+                    } />
 
-                <Route path="*" element={<NotFound />} />
-            </Routes>
+                    <Route path="/products/:productId" element={
+                        <ProductDetail
+                            products={products}
+                            onAddToCart={handleAddToCart}
+                        />
+                    } />
+
+                    <Route path="*" element={<NotFound />} />
+                </Routes>
+            )}
         </>
     );
 }
