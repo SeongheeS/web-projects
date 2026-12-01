@@ -104,7 +104,7 @@ export default function App() {
                 <Route path="/" element={
                     <ProductList
                         products={products}
-                        searchTerm={searhTerm}
+                        searchTerm={searchTerm}
                         onAddToCart={handleAddToCart}
                     />
                 } />
