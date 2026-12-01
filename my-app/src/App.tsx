@@ -5,6 +5,7 @@ import { products } from './data/products';
 import { useState } from 'react';
 import type { CartItem } from './types/cart';
 import type { Product } from './data/products';
+import NotFound from "./pages/NotFound";
 
 
 export default function App() {
@@ -53,29 +54,17 @@ export default function App() {
                 cartCount={cartCount}
                 cartTotal={cartTotal}
             />
-            <main className="page">
-                {/* 검색 결과가 있을 때만 표시 */}
-                {visibleProducts.length > 0 && (
-                    <h1>Keep shopping for</h1>
-                )}
-                
-                {/* 상품이 없으면 안내 문구 표시 */}
-                {visibleProducts.length === 0 ? (
-                    <p className="empty-message">
-                        No products found. 
-                    </p>
-                ) : (
-                    <section className="product-grid">
-                        {visibleProducts.map((product) => (
-                            <ProductCard
-                                key={product.id}
-                                product={product}
-                                onAddToCart={handleAddToCart}
-                            />
-                        ))}
-                    </section>
-                )}
-            </main>
+            <Routes>
+                <Routes path="/"element={
+                    <ProductList searchTerm={searhTerm}
+                        onAddToCart={handleAddToCart} />
+            } />
+            <Route path="/products/:productId" element={
+                <ProductDetail
+                    onAddToCart={handleAddToCart} />
+            } />
+            <Route path="*" element={<NotFound />} />
+            </Routes>
         </>
     );
 
