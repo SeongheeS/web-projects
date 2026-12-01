@@ -1,18 +1,23 @@
 import "./App.css";
 import Header from './components/Header';
-import ProductCard from './components/ProductCard';
-import { products } from './data/products';
-import { useState } from 'react';
 import type { CartItem } from './types/cart';
 import type { Product } from './data/products';
 import NotFound from "./pages/NotFound";
 import { Routes, Route, useNavigate } from 'react-router';
 import ProductList from './pages/ProductList';
 import ProductDetail from './pages/ProductDetail';
+import { useEffect, useState } from 'react';
+import { fetchProducts } from './data/products';
 
 
 export default function App() {
     const [searchTerm, setSearchTerm] = useState('');
+
+    // Step 24: APT에서 가져올 상품 목록과 요청 상태 관리
+    const [products, setProducts] = useState<Product[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<Error | null>(null);
+    const [retryKey, setRetryKey] = useState(0);
 
     const navigate = useNavigate();
 
@@ -44,6 +49,11 @@ export default function App() {
         });
     }
 
+    const cartCount = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+    
     const cartTotal = cart.reduce(
         (sum, item) =>
             sum + item.product.price * item.quantity,
