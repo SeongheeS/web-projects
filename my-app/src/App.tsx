@@ -19,6 +19,17 @@ export default function App() {
     const [error, setError] = useState<Error | null>(null);
     const [retryKey, setRetryKey] = useState(0);
 
+    // Step 25A: API 요청과 정리 함수
+    useEffect(() => {
+        const controller = new AbortController();
+
+        // Step 25B: async LoadProducts 함수 작성
+
+        loadProducts();
+
+        return () => controller.abort();
+    }, [retryKey]);
+    
     const navigate = useNavigate();
 
     // 검색어를 저장하고 상품 목록 페이지로 이동
@@ -53,7 +64,7 @@ export default function App() {
         (total, item) => total + item.quantity,
         0
     );
-    
+
     const cartTotal = cart.reduce(
         (sum, item) =>
             sum + item.product.price * item.quantity,
