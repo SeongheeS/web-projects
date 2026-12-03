@@ -1,5 +1,6 @@
 import type { Product } from '../data/products';
 import { Link } from 'react-router';
+import { formatPrice } from '../utils/formatPrice';
 
 
 type ProductCardProps = {
@@ -22,7 +23,7 @@ export default function ProductCard({
         <div className="product-info">
           <h2>{title}</h2>
           <p className="price">
-            ${price.toLocaleString('en-US')} {/* 원화 표시: <p className="price">{price.toLocaleString()}원</p> */}
+            {formatPrice(price)}
           </p>
         </div>
       </Link>

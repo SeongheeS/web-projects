@@ -1,4 +1,5 @@
 import type { CartItem } from '../types/cart';
+import { fortmatPrice } from '../utils/formatPrice';
 
 
 type CartPanelProps = {
@@ -24,14 +25,13 @@ export default function CartPanel(
                                     <h3>{item.product.title}</h3>
                                     <p>Quantity: {item.quantity}</p>
                                     <strong>
-                                        ${(item.product.price * item.quantity).toLocaleString('en-US')} {/* {...(ko-KR)}원 */}
+                                        {formatPrice(item.product.price * item.quantity)}
                                     </strong>
                                 </div>
                             </li>
                         ))}
                     </ul>
-                    <p>Total: ${total.toFixed(2)}</p> {/* 전체 합계는 App에서 계산한 total */}
-                    {/* '원': {total.toLocaleString()}원} */}
+                    <p>Total: {formatPrice(total)}</p>
                 </>
             )}
         </aside>

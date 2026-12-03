@@ -1,6 +1,6 @@
-import ProductCard from '../components/ProductCard'
-import { products } from '../data/products'
-import tupe { Product } from '../data/products'
+import ProductCard from '../components/ProductCard';
+import { products } from '../data/products';
+import tupe { Product } from '../data/products';
 
 type ProductListProps = {
     searchTerm: string;

@@ -1,8 +1,9 @@
-import { Link, useParams } from 'react-router'
-import { products } from '../data/products'
-import tupe { Product } from '../data/products'
+import { Link, useParams } from 'react-router';
+import { products } from '../data/products';
+import type { Product } from '../data/products';
+import { formatPrice } from '../utils/formatPrice';
 
-tupe ProductDetailProps = {
+type ProductDetailProps = {
     onAddToCart: (product: Product) => void;
 };
 
