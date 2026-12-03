@@ -1,14 +1,14 @@
 import ProductCard from '../components/ProductCard';
-import { products } from '../data/products';
 import type { Product } from '../data/products';
 
 type ProductListProps = {
+    products: Product[];
     searchTerm: string;
     onAddToCart: (product: Product) => void;
 };
 
 export default function ProductList({
-    searchTerm, onAddToCart,
+    products, searchTerm, onAddToCart,
 }: ProductListProps) {
     const visibleProducts = products.filter(
         (product) => product.title.includes(searchTerm)
