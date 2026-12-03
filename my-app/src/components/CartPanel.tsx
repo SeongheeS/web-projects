@@ -1,5 +1,5 @@
 import type { CartItem } from '../types/cart';
-import { fortmatPrice } from '../utils/formatPrice';
+import { formatPrice } from '../utils/formatPrice';
 
 
 type CartPanelProps = {
