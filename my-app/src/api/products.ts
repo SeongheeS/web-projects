@@ -17,7 +17,7 @@ export async function fetchProducts(
         id: item.id,
         title: item.title,
         price: item.price,
-        imageUrl: item.thumgnail,
+        imageUrl: item.thumnail,
         description: item.description,
         inStock: item.stock > 0,
     }));
@@ -27,7 +27,7 @@ type ApiProduct = {
     id: number;
     title: string;
     price: number;
-    thumgnail: string;
+    thumnail: string;
     description: string;
     stock: number;
 };
