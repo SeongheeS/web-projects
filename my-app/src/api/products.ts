@@ -1,4 +1,5 @@
 import type { Product } from '../data/products';
+// import { supabase } from '../lib/supabase';
 
 export const PRODUCTS_URL =
     'https://dummyjson.com/products/category/' + 'smartphones?limit=6';
