@@ -1,15 +1,13 @@
 import { Link, useParams } from 'react-router';
-import { products } from '../data/products';
 import type { Product } from '../data/products';
 import { formatPrice } from '../utils/formatPrice';
 
 type ProductDetailProps = {
+    products: Product[];
     onAddToCart: (product: Product) => void;
 };
 
-export default function ProductDetail({
-    onAddToCart,
-}: ProductDetailProps) {
+export default function ProductDetail({ products, onAddToCart }: ProductDetailProps) {
     const { productId } = useParams();
     const product = products.find(
         (item) => String(item.id) === productId
@@ -33,7 +31,7 @@ export default function ProductDetail({
                     <h1>{product.title}</h1>
                     <p>{product.description}</p>
                     <p className="price">
-                        ${product.price.toLocaleString()}
+                        {formatPrice(product.price)}
                     </p>
                     {/* 다음 Step의 Add to Cart 버튼 추가 */}
                     <p>{product.inStock ? "In Stock" : "Out of Stock"}</p>

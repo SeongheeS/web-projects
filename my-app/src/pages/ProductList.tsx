@@ -11,7 +11,7 @@ export default function ProductList({
     products, searchTerm, onAddToCart,
 }: ProductListProps) {
     const visibleProducts = products.filter(
-        (product) => product.title.includes(searchTerm)
+        (product) => product.title.toLowerCase().includes(searchTerm.toLowerCase())
     );
     return (
         <main className="page">

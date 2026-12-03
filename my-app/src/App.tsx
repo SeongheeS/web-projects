@@ -3,11 +3,11 @@ import Header from './components/Header';
 import type { CartItem } from './types/cart';
 import type { Product } from './data/products';
 import NotFound from "./pages/NotFound";
-import { Routes, Route, useNavigate } from 'react-router';
+import { Route, Routes, useNavigate } from 'react-router';
 import ProductList from './pages/ProductList';
 import ProductDetail from './pages/ProductDetail';
 import { useEffect, useState } from 'react';
-import { fetchProducts } from './data/products';
+import { fetchProducts } from './api/products';
 
 
 export default function App() {
@@ -16,7 +16,7 @@ export default function App() {
     // Step 24: APT에서 가져올 상품 목록과 요청 상태 관리
     const [products, setProducts] = useState<Product[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<Error | null>(null);
+    const [error, setError] = useState<string | null>(null);
     const [retryKey, setRetryKey] = useState(0);
 
     // Step 25A: API 요청과 정리 함수
@@ -94,7 +94,7 @@ export default function App() {
     return (
         <>
             <Header
-                onSearch={setSearchTerm}
+                onSearch={handleSearch}
                 cart={cart}
                 cartCount={cartCount}
                 cartTotal={cartTotal}
